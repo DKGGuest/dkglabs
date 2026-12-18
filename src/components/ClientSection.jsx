@@ -48,7 +48,7 @@ export default function ClientSection() {
             transition={{ duration: 0.4, delay: i * 0.1 }}
             className=" rounded-lg  w-40 h-40 flex items-center justify-center shadow-md hover:shadow-[0_0_20px_#00f6ff77]"
           >
-            <img src={client.src} alt={client.name} className="max-h-28 object-contain" />
+            <img src={client.src} alt={client.name} loading="lazy" decoding="async" className="max-h-28 object-contain" />
           </motion.div>
         ))}
       </div>

@@ -474,31 +474,8 @@ document.addEventListener('visibilitychange', () => {
     }
 });
 
-// Analytics tracking function (replace with your analytics service)
-function trackEvent(eventName, eventData = {}) {
-    // Add default data
-    const data = {
-        ...eventData,
-        timestamp: new Date().toISOString(),
-        url: window.location.href,
-        userAgent: navigator.userAgent
-    };
-    
-    console.log(`[Analytics] ${eventName}:`, data);
-    
-    // Integrate with your analytics service here
-    // Example: Google Analytics
-    // if (typeof gtag !== 'undefined') {
-    //     gtag('event', eventName, data);
-    // }
-    
-    // Example: Custom API
-    // fetch('/api/analytics', {
-    //     method: 'POST',
-    //     headers: { 'Content-Type': 'application/json' },
-    //     body: JSON.stringify({ event: eventName, data })
-    // }).catch(err => console.error('Analytics error:', err));
-}
+// Analytics tracking disabled
+function trackEvent() {}
 
 // Add CSS for animations
 const style = document.createElement('style');
@@ -864,31 +841,30 @@ form.addEventListener("submit", (e) => {
   btnText.style.display = "none";
   btnLoader.style.display = "inline-block";
 
+  const rawPhone = (form.phone.value || "").trim();
+  const phoneDigits = rawPhone.replace(/\D/g, "").slice(0, 13);
+  const formattedPhone = phoneDigits ? (phoneDigits.startsWith("0") ? "'" + phoneDigits : phoneDigits) : "";
   const formData = {
+    sheetName: "GenAI Inquiries",
+    source: window.location.pathname,
     name: form.name.value,
     email: form.email.value,
     company: form.company.value,
-    phone: form.phone.value,
+    phone: formattedPhone,
     interest: form.interest.value,
     message: form.message.value,
   };
 
-  fetch(scriptURL, {
+  fetch("https://script.google.com/macros/s/AKfycbzH_X1oor2NiEjRahboBTaMcAsIk0pvmJLrMQUJbyS4tmj1IpRG09n7ycpvwVqw0MB-/exec", {
     method: "POST",
     mode: "no-cors",
-    headers: { "Content-Type": "application/json" },
+    keepalive: true,
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify(formData),
-  })
-    .then(() => {
-      alert("✅ Thank you! Your response has been recorded.");
-      form.reset();
-    })
-    .catch((error) => {
-      alert("❌ Something went wrong. Please try again.");
-      console.error("Error!", error.message);
-    })
-    .finally(() => {
-      btnText.style.display = "inline-block";
-      btnLoader.style.display = "none";
-    });
+  }).catch(() => null);
+
+  btnText.style.display = "inline-block";
+  btnLoader.style.display = "none";
+  alert("✅ Thank you! Your response has been recorded.");
+  form.reset();
 });

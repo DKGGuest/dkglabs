@@ -30,7 +30,7 @@ export default function AccoladesSection() {
         {accolades.map((item, index) => (
           <motion.div
             key={index}
-            className="bg-[#121212] border border-[#00f6ff44] rounded-xl p-3 hover:scale-105 transition-transform duration-300 shadow-md hover:shadow-[0_0_20px_#00f6ff77]"
+            className="bg-[#121212] border border-blue-500/30 rounded-xl p-3 hover:scale-[1.03] transition-all duration-300 shadow-[0_8px_24px_rgba(59,130,246,0.16)] hover:shadow-[0_14px_34px_rgba(59,130,246,0.28)] hover:border-blue-400/50"
             custom={index}
             initial="hidden"
             whileInView="visible"
@@ -40,6 +40,8 @@ export default function AccoladesSection() {
             <img
               src={item.src}
               alt={item.alt}
+              loading="lazy"
+              decoding="async"
               className="rounded-md object-contain h-full w-full"
             />
           </motion.div>

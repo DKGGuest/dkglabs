@@ -21,41 +21,43 @@ const ResponsiveHeader = () => {
         />
       </div>
 
-      {/* Desktop Navigation */}
-      <nav className="hidden md:flex space-x-4">
-        <Link to="/" className="font-serif hover:text-black transition-colors duration-300 rounded-xl m-2 p-1">
-          Home
-        </Link>
-        <Link to="/About" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
-          About Us
-        </Link>
-        <Link to="/product" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
-          Product
-        </Link>
-        <Link to="/Consulting" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
-          Consulting
-        </Link>
-        <Link to="/Home" className="font-serif hover:text-black transition-colors duration-300 rounded-xl m-2 p-1">
-          AI CoE
-        </Link>
-        <Link to="/Innovation" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
-          Innovation
-        </Link>
-        <Link to="/Contact" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
-          Contact Us
-        </Link>
-      </nav>
+      {/* Desktop Navigation + Theme Toggle + Mobile Hamburger */}
+      <div className="flex items-center gap-3 md:gap-4">
+        <nav className="hidden md:flex space-x-4">
+          <Link to="/" className="font-serif hover:text-black transition-colors duration-300 rounded-xl m-2 p-1">
+            Home
+          </Link>
+          <Link to="/About" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
+            About Us
+          </Link>
+          <Link to="/product" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
+            Product
+          </Link>
+          <Link to="/Consulting" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
+            Consulting
+          </Link>
+          <Link to="/Home" className="font-serif hover:text-black transition-colors duration-300 rounded-xl m-2 p-1">
+            AI CoE
+          </Link>
+          <Link to="/Innovation" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
+            Innovation
+          </Link>
+          <Link to="/Contact" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
+            Contact Us
+          </Link>
+        </nav>
 
-      {/* Mobile Hamburger Button */}
-      <button
-        className="md:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1"
-        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        aria-label="Toggle mobile menu"
-      >
-        <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
-        <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? 'opacity-0' : ''}`}></span>
-        <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
-      </button>
+        {/* Mobile Hamburger Button */}
+        <button
+          className="md:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label="Toggle mobile menu"
+        >
+          <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
+          <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? 'opacity-0' : ''}`}></span>
+          <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
+        </button>
+      </div>
 
       {/* Mobile Navigation Menu */}
       <div className={`md:hidden fixed top-[72px] left-0 w-full bg-white/95 backdrop-blur-lg border-b border-white/20 shadow-lg transition-all duration-300 ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>

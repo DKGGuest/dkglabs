@@ -7,13 +7,13 @@ import ResponsiveHeader from "../components/ResponsiveHeader";
 export default function Product() {
   
   const products = [
-  { id: 0, title: 'GPS Factory' , text: 'DKG Labs has partnered with multiple chip manufacturers to provide a comprehensive GPS solution for various industries.' },
-  { id: 1, title: 'Sensor Factory' , text: 'DKG Labs has partnered with multiple chip manufacturers to provide a comprehensive GPS solution for various industries.' },,
-  { id: 2, title: 'Lora Wan Portfolio', text: 'DKG Labs has partnered with multiple chip manufacturers to provide a comprehensive GPS solution for various industries.' }, 
-  { id: 3, title: 'OBD', text: 'DKG Labs has partnered with multiple chip manufacturers to provide a comprehensive GPS solution for various industries.' }, 
-  { id: 4, title: 'Car Tracker', text: 'DKG Labs has partnered with multiple chip manufacturers to provide a comprehensive GPS solution for various industries.' }, 
-  { id: 5, title: 'Mobile App SDK' , text: 'DKG Labs has partnered with multiple chip manufacturers to provide a comprehensive GPS solution for various industries.' }, 
-  { id: 6, title: 'Device Management Console', text: 'DKG Labs has partnered with multiple chip manufacturers to provide a comprehensive GPS solution for various industries.' }, 
+  { id: 0, title: 'GPS Factory', text: 'Enterprise-grade GNSS/GPS hardware and cloud tracking suite for fleet, student, and asset visibility.' },
+  { id: 1, title: 'Sensor Factory', text: 'Real-time multi-sensor IoT platform for industrial automation, environment, and predictive maintenance.' },
+  { id: 2, title: 'Lora Wan Portfolio', text: 'Long-range, ultra-low-power LoRaWAN & ESP32 ORA series devices for smart cities and logistics.' },
+  { id: 3, title: 'OBD', text: 'Plug-and-play OBD-II vehicle telematics for engine diagnostics, fuel efficiency, and driver behavior analytics.' },
+  { id: 4, title: 'Car Tracker', text: 'Compact 4G/LTE & GPS vehicle security tracker with live routing, immobilizer, and tamper alerts.' },
+  { id: 5, title: 'Mobile App SDK', text: 'Cross-platform iOS & Android IoT SDK for real-time telemetry, device provisioning, and push alerts.' },
+  { id: 6, title: 'Device Management Console', text: 'Centralized cloud dashboard for OTA firmware updates, device health, role-based access, and alerts.' },
 ];
 
   const heroImages = [
@@ -122,18 +122,25 @@ export default function Product() {
             </motion.div>
           ))} */}
         {products.map((product, i) => (
-  <Link to={`/products/${product.id}`} key={i}>
+  <Link to={`/products/${product.id}`} key={product.id} className="flex">
     <motion.div
-      whileHover={{ scale: 1.05 }}
+      whileHover={{ scale: 1.03 }}
+      whileTap={{ scale: 0.99 }}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: i * 0.1 }}
-      className="bg-gray-800 hover:bg-gray-700 rounded-2xl p-6 shadow-xl border border-white/10 transition-colors cursor-pointer"
+      transition={{ duration: 0.5, delay: i * 0.08 }}
+      className="flex flex-col justify-between w-full bg-[#111427] rounded-2xl p-6 border border-blue-500/30 shadow-[0_8px_24px_rgba(59,130,246,0.16)] hover:shadow-[0_14px_34px_rgba(59,130,246,0.28)] hover:border-blue-400/50 transition-all duration-300 cursor-pointer"
     >
-      <h2 className="text-xl font-semibold text-green-300 mb-2">{product.title}</h2>
-      <h2 className="text-l text-white mb-2">{product.text}</h2>
-      
+      <div>
+        <h2 className="text-xl font-semibold text-blue-300 mb-3">{product.title}</h2>
+        <p className="text-gray-300 text-sm leading-relaxed mb-6">{product.text}</p>
+      </div>
+      <div>
+        <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-blue-300 bg-blue-500/10 border border-blue-500/40 shadow-[0_6px_18px_rgba(59,130,246,0.18)] hover:shadow-[0_10px_26px_rgba(59,130,246,0.34)] hover:bg-blue-500/20 hover:text-white transition-all duration-300">
+          View Details →
+        </span>
+      </div>
     </motion.div>
   </Link>
 ))}
