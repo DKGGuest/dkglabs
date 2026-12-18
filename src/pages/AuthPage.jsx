@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { submitToGoogleSheet } from "../config/sheets";
 import bcrypt from "bcryptjs";
 import robotImage from "../assets/benefits/benefitImage2.webp";
 import "animate.css";
@@ -161,26 +162,15 @@ const AuthPage = () => {
       });
   
       const web3formsData = await web3formsResponse.json();
-  
-      // Convert to plain object for Google Sheets
-      const jsonData = {
+
+      await submitToGoogleSheet("Auth Events", {
         name: user.name,
         email: user.email,
         mobile: user.mobile,
         organisation: user.organisation,
         event: subject,
-      };
-  
-      // Send to Google Sheets
-      await fetch("", {
-        method: "POST",
-        body: JSON.stringify(jsonData),
-        headers: {
-          "Content-Type": "application/json",
-        },
-        mode: "no-cors", // Avoids CORS errors (Google workaround)
-      });
-  
+      }).catch(() => null);
+
       if (web3formsData.success) {
         console.log("Notification sent successfully.");
       } else {

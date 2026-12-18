@@ -622,3 +622,21 @@ body.sitemap-xml-route {
     padding: 6px;
   }
 }
+
+/* Dark theme styling for PhoneInput inside elevated Contact form cards */
+.dark-phone-input .PhoneInputInput {
+  background: transparent;
+  color: #ffffff;
+  outline: none;
+  border: none;
+  font-size: 0.95rem;
+}
+
+.dark-phone-input .PhoneInputInput::placeholder {
+  color: #9ca3af;
+}
+
+.dark-phone-input .PhoneInputCountrySelect {
+  background-color: #0f172a;
+  color: #ffffff;
+}

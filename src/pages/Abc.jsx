@@ -73,41 +73,43 @@ const abc = () => {
     />
   </div>
 
-  {/* Desktop Navigation */}
-  <nav className="hidden md:flex space-x-4">
-    <Link to="/" className="font-serif hover:text-black transition-colors duration-300 rounded-xl m-2 p-1">
-      Home
-    </Link>
-    <Link to="/About" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
-      About Us
-    </Link>
-    <Link to="/product" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
-      Product
-    </Link>
-    <Link to="/Consulting" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
-      Consulting
-    </Link>
-    <Link to="/Home" className="font-serif hover:text-black transition-colors duration-300 rounded-xl m-2 p-1">
-      AI CoE
-    </Link>
-    <Link to="/Innovation" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
-      Innovation
-    </Link>
-    <Link to="/Contact" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
-      Contact Us
-    </Link>
-  </nav>
+  {/* Desktop Navigation + Theme Toggle + Mobile Hamburger */}
+  <div className="flex items-center gap-3 md:gap-4">
+    <nav className="hidden md:flex space-x-4">
+      <Link to="/" className="font-serif hover:text-black transition-colors duration-300 rounded-xl m-2 p-1">
+        Home
+      </Link>
+      <Link to="/About" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
+        About Us
+      </Link>
+      <Link to="/product" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
+        Product
+      </Link>
+      <Link to="/Consulting" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
+        Consulting
+      </Link>
+      <Link to="/Home" className="font-serif hover:text-black transition-colors duration-300 rounded-xl m-2 p-1">
+        AI CoE
+      </Link>
+      <Link to="/Innovation" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
+        Innovation
+      </Link>
+      <Link to="/Contact" className="font-serif hover:text-black transition-colors duration-300  rounded-xl m-2 p-1">
+        Contact Us
+      </Link>
+    </nav>
 
-  {/* Mobile Hamburger Button */}
-  <button
-    className="md:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1"
-    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-    aria-label="Toggle mobile menu"
-  >
-    <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
-    <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? 'opacity-0' : ''}`}></span>
-    <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
-  </button>
+    {/* Mobile Hamburger Button */}
+    <button
+      className="md:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1"
+      onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+      aria-label="Toggle mobile menu"
+    >
+      <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
+      <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? 'opacity-0' : ''}`}></span>
+      <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
+    </button>
+  </div>
 
   {/* Mobile Navigation Menu */}
   <div className={`md:hidden fixed top-[72px] left-0 w-full bg-white/95 backdrop-blur-lg border-b border-white/20 shadow-lg transition-all duration-300 ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
@@ -201,16 +203,18 @@ const abc = () => {
                 <h2 className="text-4xl font-bold text-center text-blue-400">Industry we serve</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
                     {industry.map((industry, index) => (
-                        <motion.div key={index} whileHover={{ scale: 1.05 }} className="flex">
-                            <Card className="bg-gray-900 p-6 text-center shadow-xl border border-red-500 rounded-lg hover:shadow-red-500 flex-1">
+                        <motion.div key={index} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.99 }} className="flex">
+                            <Card className="bg-gray-900 p-6 text-center rounded-xl border border-blue-500/30 shadow-[0_8px_24px_rgba(59,130,246,0.16)] hover:shadow-[0_14px_34px_rgba(59,130,246,0.28)] hover:border-blue-400/50 transition-all duration-300 flex-1">
                                 <CardContent>
                                     {/* <img src={industry.icon}  className="mx-auto h-12 mb-4" />
                                     <h3 className="text-2xl font-semibold mb-3 text-white">{industry.title}</h3>
                                     <p className="text-gray-300 mb-4">{industry.description}</p> */}
                                     <img
                                          src={industry.icon}
+                                         loading="lazy"
+                                         decoding="async"
                                          className="mx-auto h-12 mb-4"
-                                         alt={industry.title || "Industry Icon"} // ✅ Added alt attribute
+                                         alt={industry.title || "Industry Icon"}
                                        />
                                        <h3 className="text-2xl font-semibold mb-3 text-white">{industry.title}</h3>
                                        <p className="text-gray-300 mb-4">{industry.description}</p>
@@ -235,6 +239,8 @@ const abc = () => {
           <img
             src="/imagesdkg/Myheart_image_2.png"
             alt="IoT Illustration"
+            loading="lazy"
+            decoding="async"
             className="rounded-xl shadow-[0_0_30px_#00f6ff55] w-full max-w-xl "
           />
         </motion.div>
@@ -258,8 +264,9 @@ const abc = () => {
             sensors, connectivity, analytics, security, and lifecycle management.
           </p>
           <motion.button
-            whileHover={{ scale: 1.05 }}
-            className="border border-[#00f6ff] text-[#00f6ff] px-6 py-2 rounded-md hover:bg-[#00f6ff] hover:text-black transition-all duration-300"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.98 }}
+            className="border border-blue-500/40 bg-blue-500/10 text-blue-300 px-6 py-2.5 rounded-xl shadow-[0_8px_24px_rgba(59,130,246,0.18)] hover:shadow-[0_14px_34px_rgba(59,130,246,0.34)] hover:bg-blue-500/20 hover:border-blue-400/60 hover:text-white transition-all duration-300"
           >
             ▶ LEARN MORE
           </motion.button>
@@ -281,7 +288,7 @@ const abc = () => {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: idx * 0.2 }}
-            className="bg-[#111427] border border-[#00f6ff44] rounded-xl p-6 shadow-md hover:shadow-[0_0_20px_#00f6ff77] transition duration-300"
+            className="bg-[#111427] border border-blue-500/30 rounded-xl p-6 shadow-[0_8px_24px_rgba(59,130,246,0.16)] hover:shadow-[0_14px_34px_rgba(59,130,246,0.28)] hover:border-blue-400/50 hover:scale-[1.03] transition-all duration-300"
           >
             <div className="text-3xl font-bold text-[#00f6ff]">{stat.icon} {stat.value}</div>
             <div className="text-gray-300 mt-2 text-sm">{stat.label}</div>
@@ -295,8 +302,8 @@ const abc = () => {
                 <h2 className="text-4xl font-bold text-center text-blue-400">Our AI Expertise</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
                     {services.map((service, index) => (
-                        <motion.div key={index} whileHover={{ scale: 1.05 }} className="flex">
-                            <Card className="bg-gray-800 p-6 text-center shadow-xl border border-blue-500 rounded-lg hover:shadow-blue-500 flex-1">
+                        <motion.div key={index} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.99 }} className="flex">
+                            <Card className="bg-gray-800 p-6 text-center rounded-xl border border-blue-500/30 shadow-[0_8px_24px_rgba(59,130,246,0.16)] hover:shadow-[0_14px_34px_rgba(59,130,246,0.28)] hover:border-blue-400/50 transition-all duration-300 flex-1">
                                 <CardContent>
                                     <h3 className="text-2xl font-semibold mb-3 text-white">{service.title}</h3>
                                     <p className="text-gray-400 mb-4">{service.description}</p>
@@ -321,11 +328,12 @@ const abc = () => {
         {caseStudies.map((caseStudy, index) => (
             <motion.div 
                 key={index} 
-                whileHover={{ scale: 1.05 }} 
+                whileHover={{ scale: 1.03 }} 
+                whileTap={{ scale: 0.99 }}
                 className="flex"
             >
                 <Card 
-                    className="bg-gray-800 p-6 shadow-xl border border-green-500 flex-1 cursor-pointer hover:shadow-green-500"
+                    className="bg-gray-800 p-6 rounded-xl border border-blue-500/30 shadow-[0_8px_24px_rgba(59,130,246,0.16)] hover:shadow-[0_14px_34px_rgba(59,130,246,0.28)] hover:border-blue-400/50 transition-all duration-300 flex-1 cursor-pointer"
                     onClick={() => { setSelectedCase(caseStudy); setShowModal(true); }}
                 >
                     <CardContent>

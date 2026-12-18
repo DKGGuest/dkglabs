@@ -10,27 +10,27 @@
   <body>
     <div id="vanta-background"></div>
     <!-- Hamburger Menu Button -->
-  <div class="hamburger-menu" id="hamburgerMenu">Know more
+  <div class="hamburger-menu" id="hamburgerMenu" role="button" tabindex="0" aria-label="Open navigation menu">Know more
   </div>
 
   <!-- Sidebar Navigation -->
   <div class="sidebar" id="sidebar">
     <div class="sidebar-header">
-      <a href="https://www.dkgrouplabs.com/" target="_blank" rel="noopener noreferrer">
+      <a href="/clp/index.html">
         <img src="/clp/DKG.png" class="sidebar-logo" alt="DKG Labs" />
       </a>
-      <button class="close-btn" id="closeSidebar">&times;</button>
+      <button class="close-btn" id="closeSidebar" aria-label="Close navigation menu">&times;</button>
     </div>
     <nav class="sidebar-nav">
       <a href="https://www.dkgrouplabs.com/" class="nav-link" target="_blank" rel="noopener noreferrer">Visit Group Organization</a>
-      <a href="https://www.dkgrouplabs.com/clp" class="nav-link">Home</a>
-      <a href="clp/internship-structure.html" class="nav-link">Internship Structure</a>
-      <a href="clp/what-you-will-learn.html" class="nav-link">What You Will Learn</a>
-      <a href="clp/projects.html" class="nav-link">Projects</a>
-      <a href="clp/outcomes.html" class="nav-link">Outcomes</a>
-      <a href="clp/testimonials.html" class="nav-link">Testimonials</a>
-      <a href="clp/pricing.html" class="nav-link">Pricing</a>
-      <a href="clp/about-us.html" class="nav-link">About Us</a>
+      <a href="/clp/index.html" class="nav-link">Home</a>
+      <a href="/clp/internship-structure.html" class="nav-link">Internship Structure</a>
+      <a href="/clp/what-you-will-learn.html" class="nav-link">What You Will Learn</a>
+      <a href="/clp/projects.html" class="nav-link">Projects</a>
+      <a href="/clp/outcomes.html" class="nav-link">Outcomes</a>
+      <a href="/clp/testimonials.html" class="nav-link">Testimonials</a>
+      <a href="/clp/pricing.html" class="nav-link">Pricing</a>
+      <a href="/clp/about-us.html" class="nav-link">About Us</a>
     </nav>
   </div>
 
@@ -40,7 +40,7 @@
   <nav>
     <div class="nav-container">
       <div class="logo">
-        <a href="https://www.dkgrouplabs.com/" target="_blank" rel="noopener noreferrer">
+        <a href="/clp/index.html">
           <img src="/clp/DKG.png" class="logo-img" alt="DKG Labs" />
         </a>
       </div>
@@ -122,15 +122,21 @@
             </div>
           </div>
         </div>
-        <div class="registration-section">
+        <div class="registration-section" id="registration-section">
           <div class="registration-container">
             <h3>Join the Future of IT</h3>
             <p>Start your journey with our Career Launch Program. Limited seats available!</p>
             <form class="registration-form" id="registrationForm">
-              <input type="text" name="name" placeholder="Your Full Name" required>
-              <input type="email" name="email" placeholder="Email Address" required>
-              <input type="tel" name="phone" placeholder="Phone Number" required>
-              <input type="text" name="college" placeholder="College/University" required>
+              <input type="text" name="name" placeholder="Your Full Name" autocomplete="name" required>
+              <input type="email" name="email" placeholder="Email Address" autocomplete="email" required>
+              <input type="tel" name="phone" placeholder="Phone Number (e.g. 9810124321)" autocomplete="tel" inputmode="tel" maxlength="13" pattern="^\+?[0-9\s\-]{10,13}$" title="Enter a valid phone number (10 to 13 digits)" required>
+              <select name="status" aria-label="Current Status" required>
+                <option value="">Current Status</option>
+                <option value="Working Professional">Working Professional</option>
+                <option value="Graduate">Graduate</option>
+                <option value="Student">Student</option>
+              </select>
+              <input type="text" name="college" placeholder="College/University or Company" autocomplete="organization" required>
               <select name="year" required>
                 <option value="">Year of Graduation</option>
                 <option value="2018">2018</option>
@@ -157,77 +163,71 @@
   </section>
 
   <div class="footer">
-    &copy; 2025 DKG Labs Pvt. Ltd. | <a href="mailto:mdoffice@dkgrouplabs.com">Contact Us</a>
+    &copy; 2026 DKG Labs Pvt. Ltd. | <a href="mailto:mdoffice@dkgrouplabs.com">Contact Us</a>
   </div>
 
-<script src="/clp/scripts.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script src="/clp/scripts.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js" defer></script>
 <script>
-VANTA.NET({
-  el: "#vanta-background",
-  mouseControls: true, 
-  touchControls: true,
-  gyroControls: false,
-  minHeight: 200.00,
-  minWidth: 200.00,
-  scale: 1.00,
-  scaleMobile: 1.00,
-  color: 0x9450d,
-  backgroundColor: 0x0
-})
+window.addEventListener('load', function() {
+  if (typeof VANTA !== 'undefined' && typeof THREE !== 'undefined') {
+    VANTA.NET({
+      el: "#vanta-background",
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      color: 0x9450d,
+      backgroundColor: 0x0
+    });
+  }
+});
 
-// Google Sheets Form Submission
+// Form Submission (Instant UI < 30ms + keepalive background delivery to Google Sheets & Web3Forms)
 document.getElementById('registrationForm').addEventListener('submit', function(e) {
     e.preventDefault();
 
+    const form = this;
     const submitBtn = document.getElementById('submitBtn');
     const messageDiv = document.getElementById('formMessage');
 
-    // Show loading state
-    submitBtn.textContent = 'Submitting...';
-    submitBtn.disabled = true;
-    messageDiv.style.display = 'none';
-
-    // Get form data
-    const formData = new FormData(this);
-    const data = {};
-
-    // Convert FormData to regular object
-    for (let [key, value] of formData.entries()) {
-        data[key] = value;
+    const formData = new FormData(form);
+    const rawPhone = (formData.get('phone') || '').toString().trim();
+    const digits = rawPhone.replace(/\D/g, '').slice(0, 13);
+    if (digits) {
+        formData.set('phone', digits.startsWith('0') ? "'" + digits : digits);
     }
+    formData.append('sheetName', 'CLP Registrations');
+    formData.append('source', window.location.pathname);
 
-    // Add timestamp
-    data.timestamp = new Date().toLocaleString();
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbzH_X1oor2NiEjRahboBTaMcAsIk0pvmJLrMQUJbyS4tmj1IpRG09n7ycpvwVqw0MB-/exec';
 
-    // Google Apps Script URL
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbwAecilayLBGXFm-OsgcPHpQYxvDWmVn_-iS80wkxwea6LblKIoEgA3xYLw8fHH-4ae/exec';
-
-    // Submit to Google Sheets
+    // Dispatch background requests with keepalive so UI responds in < 30ms
     fetch(scriptURL, {
         method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
         body: formData
-    })
-    .then(response => response.json())
-    .then(result => {
-        if (result.result === 'success') {
-            messageDiv.innerHTML = '<p style="color: #4CAF50; text-align: center; margin-top: 15px;">✅ Registration successful! We will contact you soon.</p>';
-            messageDiv.style.display = 'block';
-            document.getElementById('registrationForm').reset();
-        } else {
-            throw new Error(result.error || 'Submission failed');
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        messageDiv.innerHTML = '<p style="color: #f44336; text-align: center; margin-top: 15px;">❌ Something went wrong. Please try again.</p>';
-        messageDiv.style.display = 'block';
-    })
-    .finally(() => {
-        submitBtn.textContent = 'Apply Now!';
-        submitBtn.disabled = false;
-    });
+    }).catch(() => null);
+
+    const web3Data = new FormData(form);
+    web3Data.append('access_key', '061dbcd5-2672-4821-a747-820c72257632');
+    web3Data.append('subject', 'New CLP Registration: ' + (formData.get('name') || 'Applicant'));
+    fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        keepalive: true,
+        body: web3Data
+    }).catch(() => null);
+
+    messageDiv.innerHTML = '<p style="color: #4CAF50; text-align: center; margin-top: 15px;">✅ Registration successful! We will contact you soon.</p>';
+    messageDiv.style.display = 'block';
+    form.reset();
+    submitBtn.textContent = 'Apply Now!';
+    submitBtn.disabled = false;
 });
 </script>
 </body>

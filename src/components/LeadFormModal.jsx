@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { submitToGoogleSheet } from "../config/sheets";
 
 const LeadFormModal = ({ isOpen, onClose }) => {
     const [formData, setFormData] = useState({
@@ -22,49 +23,44 @@ const LeadFormModal = ({ isOpen, onClose }) => {
         }));
     };
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault();
-        setLoading(true);
-        setResult("Sending...");
+        const form = new FormData();
+        form.append("access_key", "061dbcd5-2672-4821-a747-820c72257632");
+        form.append("name", formData.name);
+        form.append("email", formData.email);
+        form.append("mobile", formData.mobile);
+        form.append("organisation", formData.organisation);
+        form.append("query", formData.query);
+        form.append("subject", `Free Consultation Request from ${formData.name}`);
 
-        try {
-            const form = new FormData();
-            form.append("access_key", "061dbcd5-2672-4821-a747-820c72257632"); // Replace with your Web3Forms key
-            form.append("name", formData.name);
-            form.append("email", formData.email);
-            form.append("mobile", formData.mobile);
-            form.append("organisation", formData.organisation);
-            form.append("query", formData.query);
+        fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            keepalive: true,
+            body: form,
+        }).catch(() => null);
 
-            // ✅ Add custom subject here
-            form.append("subject", `Free Consultation Request from ${formData.name}`);
+        submitToGoogleSheet("Free Consultations", {
+            name: formData.name,
+            email: formData.email,
+            mobile: formData.mobile,
+            organisation: formData.organisation,
+            query: formData.query,
+        }).catch(() => null);
 
-            const response = await fetch("https://api.web3forms.com/submit", {
-                method: "POST",
-                body: form,
-            });
-
-            const data = await response.json();
-            if (data.success) {
-                setResult("Form submitted successfully!");
-                setFormData({
-                    name: "",
-                    email: "",
-                    mobile: "",
-                    organisation: "",
-                    query: "",
-                });
-                onClose();
-            } else {
-                console.error("Error", data);
-                setResult("Something went wrong. Please try again.");
-            }
-        } catch (error) {
-            console.error("Error:", error);
-            setResult("Something went wrong. Please try again.");
-        } finally {
-            setLoading(false);
-        }
+        setResult("Form submitted successfully!");
+        setFormData({
+            name: "",
+            email: "",
+            mobile: "",
+            organisation: "",
+            query: "",
+        });
+        setLoading(false);
+        setTimeout(() => {
+            setResult("");
+            onClose();
+        }, 1200);
     };
 
     return (
@@ -106,6 +102,7 @@ const LeadFormModal = ({ isOpen, onClose }) => {
                             value={formData.mobile}
                             onChange={handleChange}
                             disabled={loading}
+                            maxLength={13}
                             className="w-full px-3 py-2 rounded bg-gray-700 text-white"
                             placeholder="Your Mobile Number"
                             required

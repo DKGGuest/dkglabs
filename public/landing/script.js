@@ -205,6 +205,8 @@ if (quickForm) {
 
     const form = e.target;
     const formData = new FormData(form);
+    formData.append('sheetName', 'Landing Leads');
+    formData.append('source', window.location.pathname);
     const submitBtn = document.getElementById('submitBtn');
     
     // Show loading state
@@ -213,25 +215,16 @@ if (quickForm) {
     const originalText = submitBtn.textContent;
     submitBtn.textContent = 'Submitting...';
 
-    const scriptURL = "https://script.google.com/macros/s/AKfycbwdpHT7xYkXrUsVd31zEy2DKwFl-pwWm7vCCoWuwTHoH-0vm5F2wS-vqqSuk1zl-WY_xQ/exec";
+    const scriptURL = "https://script.google.com/macros/s/AKfycbzH_X1oor2NiEjRahboBTaMcAsIk0pvmJLrMQUJbyS4tmj1IpRG09n7ycpvwVqw0MB-/exec";
 
     fetch(scriptURL, {
       method: "POST",
+      mode: "no-cors",
+      keepalive: true,
       body: formData
-    })
-      .then((response) => {
-        // Success - redirect to thank you page
-        window.location.href = "/landing/Thanks.html";
-      })
-      .catch((error) => {
-        console.error("Error:", error);
-        alert("Submission failed. Please try again.");
-        
-        // Reset button state on error
-        submitBtn.disabled = false;
-        submitBtn.classList.remove('loading');
-        submitBtn.textContent = originalText;
-      });
+    }).catch(() => null);
+
+    window.location.href = "/landing/Thanks.html";
   });
 }
 

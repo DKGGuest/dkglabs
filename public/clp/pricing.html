@@ -55,7 +55,7 @@
       <h1>Your Pathway to Career Excellence</h1>
       <p class="tagline">Flexible Payment Solutions</p>
       <p class="hero-description">At DKG Labs, we believe financial constraints should never stand in the way of professional growth.
-        Our convenient two-instalment payment option enables you to pursue your career transformation
+        Our convenient two-installment payment option enables you to pursue your career transformation
         with confidence, ensuring affordability without compromising on quality or outcomes.</p>
     </div>
   </section>
@@ -173,9 +173,17 @@
           <div class="value-item">
             <div class="value-icon">💰</div>
             <h3>ROI Calculator</h3>
-            <p>Average starting salary: ₹8.5 LPA</p>
-            <p>Investment: ₹29,000 + GST</p>
-            <p>Return: 18x in first year</p>
+            <div class="roi-calculator">
+              <div class="roi-input-group">
+                <label for="roiSalary">Expected Starting Salary (LPA in ₹)</label>
+                <input type="number" id="roiSalary" value="8.5" min="1" max="50" step="0.5" />
+              </div>
+              <div class="roi-input-group" style="display:flex;align-items:center;gap:8px;">
+                <input type="checkbox" id="roiIncludeGst" checked style="width:auto;" />
+                <label for="roiIncludeGst" style="margin:0;">Include 18% GST (₹34,220 total)</label>
+              </div>
+              <div class="roi-result" id="roiOutput">Return: 24.8x in first year (₹8,50,000 / ₹34,220)</div>
+            </div>
           </div>
           <div class="value-item">
             <div class="value-icon">🎯</div>
@@ -222,53 +230,38 @@
         </div>
       </div>
 
-      <!-- <div class="payment-methods">
-        <h2>Payment Methods</h2>
-        <div class="payment-options">
-          <div class="payment-option">
-            <span class="payment-icon">💳</span>
-            <span>Credit/Debit Cards</span>
-          </div>
-          <div class="payment-option">
-            <span class="payment-icon">🏦</span>
-            <span>Net Banking</span>
-          </div>
-          <div class="payment-option">
-            <span class="payment-icon">📱</span>
-            <span>UPI Payments</span>
-          </div>
-
-        </div> -->
-      </div>
-
       <div class="cta-section">
         <h2>Ready to Transform Your Career?</h2>
         <p>Join the next batch and start your journey towards a successful IT career</p>
-        <a href="https://www.dkgrouplabs.com/clp" class="cta-button">Apply Now 🚀</a>
+        <a href="/clp/index.html#registration-section" class="cta-button">Apply Now 🚀</a>
       </div>
     </div>
   </section>
 
   <div class="footer">
-    &copy; 2025 DKG Labs Pvt. Ltd. | <a href="mailto:mdoffice@dkgrouplabs.com">Contact Us</a>
+    &copy; 2026 DKG Labs Pvt. Ltd. | <a href="mailto:mdoffice@dkgrouplabs.com">Contact Us</a>
   </div>
 
-<script src="/clp/scripts.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script src="/clp/scripts.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js" defer></script>
 <script>
-VANTA.NET({
-  el: "#vanta-background",
-  mouseControls: true,
-  touchControls: true,
-  gyroControls: false,
-  minHeight: 200.00,
-  minWidth: 200.00,
-  scale: 1.00,
-  scaleMobile: 1.00,
-  color: 0x9450d,
-  backgroundColor: 0x0
-})
+window.addEventListener('load', function() {
+  if (typeof VANTA !== 'undefined' && typeof THREE !== 'undefined') {
+    VANTA.NET({
+      el: "#vanta-background",
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      color: 0x9450d,
+      backgroundColor: 0x0
+    });
+  }
+});
 </script>
 </body>
 </html>

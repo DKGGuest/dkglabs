@@ -6,6 +6,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -419,17 +420,22 @@ img {
 .sidebar {
   position: fixed;
   top: 0;
-  right: -100%;
+  right: 0;
   width: 85vw;
-  max-width: 320px;
+  max-width: 350px;
   min-width: 280px;
   height: 100vh;
+  height: 100dvh;
   background: rgba(15, 15, 35, 0.98);
   backdrop-filter: blur(25px);
   border-left: 1px solid rgba(255, 255, 255, 0.2);
   z-index: 1002;
-  transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s ease;
   overflow-y: auto;
+  overflow-x: hidden;
   box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
   /* Smooth scrolling for touch devices */
   -webkit-overflow-scrolling: touch;
@@ -439,19 +445,19 @@ img {
 @media (min-width: 480px) {
   .sidebar {
     width: 320px;
-    right: -320px;
   }
 }
 
 @media (min-width: 768px) {
   .sidebar {
     width: 350px;
-    right: -350px;
   }
 }
 
 .sidebar.active {
-  right: 0;
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .sidebar-header {
@@ -463,8 +469,11 @@ img {
 }
 
 .sidebar-logo {
-  height: 35px;
+  height: 38px;
   width: auto;
+  background: #ffffff;
+  padding: 4px 10px;
+  border-radius: 8px;
 }
 
 /* Ensure sidebar logo link has no unwanted styling */
@@ -524,8 +533,8 @@ img {
   transform: translateX(5px);
 }
 
-/* Special styling for DKG Labs main website link */
-.nav-link[href*="dkgrouplabs.com"] {
+/* Special styling for external links (e.g., Visit Group Organization) */
+.nav-link[target="_blank"] {
   background: rgba(96, 165, 250, 0.05);
   border-left-color: rgba(96, 165, 250, 0.3);
   color: #93c5fd;
@@ -533,14 +542,14 @@ img {
   position: relative;
 }
 
-.nav-link[href*="dkgrouplabs.com"]:hover {
+.nav-link[target="_blank"]:hover {
   background: rgba(96, 165, 250, 0.15);
   border-left-color: #60a5fa;
   color: #60a5fa;
   transform: translateX(8px);
 }
 
-.nav-link[href*="dkgrouplabs.com"]::after {
+.nav-link[target="_blank"]::after {
   content: "🔗";
   position: absolute;
   right: 20px;
@@ -599,11 +608,14 @@ nav {
 }
 
 .logo-img {
-  height: 55px;
+  height: 50px;
   width: auto;
   object-fit: contain;
   transition: transform 0.3s ease;
-  filter: brightness(1.2) contrast(1.1);
+  background: #ffffff;
+  padding: 5px 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
   max-width: 200px;
 }
 
@@ -2132,14 +2144,78 @@ nav {
 
 /* Scroll Animations */
 .fade-in {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.6s ease;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 .fade-in.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Interactive ROI Calculator & Office Map */
+.roi-calculator {
+  margin-top: 12px;
+  text-align: left;
+}
+
+.roi-input-group {
+  margin-bottom: 10px;
+}
+
+.roi-input-group label {
+  display: block;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  margin-bottom: 4px;
+}
+
+.roi-input-group input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 23, 42, 0.8);
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+
+.roi-result {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #6ee7b7;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.contact-link {
+  color: #93c5fd;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contact-link:hover {
+  color: #60a5fa;
+  text-decoration: underline;
+}
+
+.office-map-container {
+  margin-top: 24px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.office-map-container iframe {
+  width: 100%;
+  height: 300px;
+  border: 0;
+  display: block;
 }
 
 /* Accessibility and Performance improvements */

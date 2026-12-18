@@ -8,6 +8,9 @@ export default defineConfig({
     compression({ algorithm: "brotliCompress" }),
     compression({ algorithm: "gzip" }),
   ],
+  server: {
+    allowedHosts: [".trycloudflare.com"],
+  },
   build: {
     rollupOptions: {
       output: {
